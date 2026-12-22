@@ -1,17 +1,91 @@
+/* ==========================================================
+   Ryudo Suzuki - Homepage  共通スタイル
+   色や文字の大きさは、すぐ下の :root でまとめて変えられます。
+   ========================================================== */
+
+:root {
+    --text: #1f2328;      /* 本文 */
+    --muted: #606770;     /* 補足の文字 */
+    --line: #e2e4e8;      /* 罫線 */
+    --soft: #f5f6f8;      /* 薄い背景 */
+    --link: #0b57a4;      /* リンク */
+    --width: 780px;       /* 本文の最大幅 */
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 0 20px;
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.7;
-    color: #222222;
+    max-width: var(--width);
+    margin: 0 auto;
+    padding: 36px 22px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI",
+        "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI",
+        "Yu Gothic", Meiryo, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--text);
     background-color: #ffffff;
 }
 
-header {
-    margin-bottom: 35px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #222222;
+/* ---------- 見出し ---------- */
+
+h1 {
+    margin: 0 0 22px;
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+h2 {
+    margin: 40px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+h3 {
+    margin: 26px 0 8px;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+p {
+    margin: 0 0 14px;
+}
+
+/* ---------- リンク ---------- */
+
+a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: rgba(11, 87, 164, 0.35);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration-color: currentColor;
+}
+
+a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 3px;
+    border-radius: 3px;
+}
+
+/* ---------- ヘッダーとメニュー ---------- */
+
+.site-header {
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--line);
 }
 
 .header-top {
@@ -21,134 +95,183 @@ header {
     justify-content: space-between;
 }
 
-h1 {
-    margin-bottom: 5px;
-    font-size: 2.2em;
+.site-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    text-decoration: none;
 }
 
-h2 {
-    margin-top: 35px;
-    padding-bottom: 5px;
-    border-bottom: 1px solid #cccccc;
+.language-button {
+    flex-shrink: 0;
+    padding: 3px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-decoration: none;
 }
 
-h3 {
-    margin-top: 25px;
+.language-button:hover {
+    border-color: var(--muted);
+    color: var(--text);
 }
 
 nav {
-    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    margin-top: 14px;
 }
 
 nav a {
-    margin-right: 20px;
-    font-weight: bold;
-    color: #333333;
+    padding: 6px 0 10px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    font-size: 0.95rem;
+    color: var(--muted);
     text-decoration: none;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    color: var(--text);
 }
 
-a {
-    color: #004488;
+nav a[aria-current="page"] {
+    border-bottom-color: var(--text);
+    color: var(--text);
+    font-weight: 700;
 }
 
-ul {
-    padding-left: 22px;
+/* ---------- リスト ---------- */
+
+ul,
+ol {
+    margin: 0 0 14px;
+    padding-left: 1.4em;
 }
 
 li {
     margin-bottom: 8px;
 }
 
-footer {
-    margin-top: 50px;
-    padding-top: 15px;
-    border-top: 1px solid #dddddd;
-    font-size: 0.9em;
-    color: #555555;
-}
-
-.language-button {
-    display: inline-block;
-    text-decoration: none;
-    padding: 6px 14px;
-    border: 1px solid #333333;
-    border-radius: 999px;
-    color: #222222;
-    background-color: #ffffff;
-    font: inherit;
-    font-size: 0.95em;
-    cursor: pointer;
-}
-
-.language-button:hover {
-    background-color: #f0f0f0;
-}
-
 .section {
-    margin-bottom: 25px;
+    margin-bottom: 8px;
 }
 
 .note {
-    color: #555555;
-    font-size: 0.95em;
+    font-size: 0.9em;
+    color: var(--muted);
 }
+
+/* ---------- 折りたたみ（研究・発表） ---------- */
+
+.fold {
+    border-top: 1px solid var(--line);
+}
+
+.fold-last {
+    border-bottom: 1px solid var(--line);
+}
+
+.fold > summary {
+    position: relative;
+    display: block;
+    padding: 16px 0 16px 1.7em;
+    list-style: none;
+    cursor: pointer;
+}
+
+.fold > summary::-webkit-details-marker {
+    display: none;
+}
+
+/* 開閉の印（閉：右向き、開：下向き） */
+.fold > summary::before {
+    content: "";
+    position: absolute;
+    left: 0.25em;
+    top: 1.62em;
+    width: 0.5em;
+    height: 0.5em;
+    border-right: 2px solid var(--muted);
+    border-bottom: 2px solid var(--muted);
+    transform: rotate(-45deg);
+    transition: transform 0.15s;
+}
+
+.fold[open] > summary::before {
+    transform: rotate(45deg);
+    top: 1.5em;
+}
+
+.fold > summary h2 {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.fold > summary:hover h2 {
+    color: var(--link);
+}
+
+.fold-note {
+    margin-left: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.fold-body {
+    padding: 2px 0 22px;
+}
+
+.fold-body > :last-child {
+    margin-bottom: 0;
+}
+
+/* ---------- About ---------- */
 
 .intro {
     display: flex;
-    gap: 28px;
+    gap: 32px;
     align-items: flex-start;
-    margin-top: 20px;
 }
 
 .profile-figure {
+    flex-shrink: 0;
     margin: 0;
-    text-align: center;
 }
 
 .profile-photo {
-    width: 260px;
+    display: block;
+    width: 220px;
     max-width: 100%;
-    border: 1px solid #dddddd;
-    border-radius: 6px;
-}
-
-.photo-caption {
-    margin-top: 8px;
-    font-size: 0.9rem;
-    color: #666666;
+    height: auto;
+    border-radius: 8px;
 }
 
 .intro-text {
     flex: 1;
-    padding: 18px 22px;
-    background-color: #f8f8f8;
-    border-left: 4px solid #333333;
-    border-radius: 6px;
 }
 
 .profile-name {
-    margin-top: 0;
-    margin-bottom: 18px;
-    font-size: 1.25em;
-}
-
-.profile-name strong {
-    font-size: 1.2em;
+    margin: 0 0 18px;
+    font-size: 1.3rem;
+    line-height: 1.5;
 }
 
 .profile-name-en {
-    margin-left: 6px;
-    color: #444444;
+    margin-left: 4px;
+    font-size: 1rem;
+    color: var(--muted);
 }
 
 .pronouns {
-    margin-left: 6px;
-    font-size: 0.9em;
-    color: #666666;
+    margin-left: 4px;
+    font-size: 0.85rem;
+    color: var(--muted);
 }
 
 .profile-list {
@@ -157,8 +280,8 @@ footer {
 
 .profile-list dt {
     margin-top: 14px;
-    font-weight: bold;
-    color: #222222;
+    font-size: 0.85rem;
+    color: var(--muted);
 }
 
 .profile-list dt:first-child {
@@ -166,92 +289,26 @@ footer {
 }
 
 .profile-list dd {
-    margin-top: 4px;
-    margin-bottom: 10px;
-    margin-left: 0;
+    margin: 2px 0 0;
 }
 
 .research-tags span {
     display: inline-block;
-    margin: 4px 6px 4px 0;
-    padding: 3px 9px;
-    background-color: #eeeeee;
-    border-radius: 999px;
-    font-size: 0.95em;
-}
-
-@media (max-width: 700px) {
-    .header-top {
-        display: block;
-    }
-
-    .language-button {
-        margin-top: 12px;
-    }
-
-    .intro {
-        display: block;
-    }
-
-    .profile-photo {
-        width: 100%;
-        margin-bottom: 20px;
-    }
-
-    .intro-text {
-        padding: 16px;
-    }
-
-    nav a {
-        display: inline-block;
-        margin-bottom: 8px;
-    }
-}
-
-/* 発表一覧に埋め込むスライドと動画 */
-.presentation-media {
-    margin: 10px 0 18px;
-}
-
-.presentation-media details {
-    margin: 8px 0;
-}
-
-.presentation-media summary {
-    color: #004488;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.presentation-media p {
-    margin: 6px 0;
-}
-
-.presentation-media iframe {
-    display: block;
-    width: 100%;
-    height: 65vh;
-    min-height: 320px;
-    max-height: 640px;
-    border: 1px solid #dddddd;
-    box-sizing: border-box;
-}
-
-.presentation-media video {
-    display: block;
-    width: 100%;
-    max-width: 800px;
-    height: auto;
-    margin-top: 8px;
-}
-
-/* 研究紹介ページ */
-.paper-info {
-    padding: 10px 16px;
-    background-color: #f8f8f8;
-    border-left: 4px solid #333333;
+    margin: 4px 6px 2px 0;
+    padding: 1px 10px;
     border-radius: 6px;
-    font-size: 0.95em;
+    background-color: var(--soft);
+    font-size: 0.9rem;
+}
+
+/* ---------- 研究紹介 ---------- */
+
+.paper-info {
+    margin: 6px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--muted);
+    cursor: auto;
 }
 
 .research-figure {
@@ -259,29 +316,38 @@ footer {
     text-align: center;
 }
 
-.research-figure img {
+.research-figure img,
+.research-figure video {
+    display: block;
     width: 100%;
-    max-width: 640px;
+    max-width: 620px;
     height: auto;
+    margin: 0 auto;
+}
+
+.research-figure video {
+    border-radius: 6px;
 }
 
 .research-figure figcaption {
-    margin-top: 6px;
-    font-size: 0.9em;
-    color: #555555;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
 }
 
 .research-table {
-    margin: 18px auto;
+    margin: 20px auto;
     border-collapse: collapse;
-    border-top: 2px solid #333333;
-    border-bottom: 2px solid #333333;
+    border-top: 1.5px solid var(--text);
+    border-bottom: 1.5px solid var(--text);
+    font-size: 0.95rem;
 }
 
 .research-table caption {
     margin-bottom: 6px;
-    font-size: 0.9em;
-    color: #555555;
+    font-size: 0.85rem;
+    color: var(--muted);
 }
 
 .research-table th,
@@ -291,15 +357,122 @@ footer {
 }
 
 .research-table th {
-    border-bottom: 1px solid #333333;
-    font-weight: bold;
+    border-bottom: 1px solid var(--text);
+    font-weight: 700;
 }
 
 .research-references {
-    font-size: 0.9em;
-    color: #444444;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--muted);
 }
 
 .research-references li {
     margin-bottom: 2px;
+}
+
+/* ---------- 発表に付けるスライドと動画 ---------- */
+
+.presentation-media {
+    margin: 6px 0 4px;
+}
+
+.presentation-media details {
+    margin: 4px 0;
+}
+
+.presentation-media summary {
+    display: inline-block;
+    font-size: 0.9rem;
+    color: var(--link);
+    cursor: pointer;
+}
+
+.presentation-media summary::before {
+    content: "＋ ";
+}
+
+.presentation-media details[open] > summary::before {
+    content: "－ ";
+}
+
+.presentation-media summary::-webkit-details-marker {
+    display: none;
+}
+
+.presentation-media summary {
+    list-style: none;
+}
+
+.presentation-media p {
+    margin: 6px 0;
+    font-size: 0.9rem;
+}
+
+.presentation-media iframe {
+    display: block;
+    width: 100%;
+    height: 65vh;
+    min-height: 320px;
+    max-height: 600px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+
+.presentation-media video {
+    display: block;
+    width: 100%;
+    max-width: 620px;
+    height: auto;
+    margin-top: 8px;
+    border-radius: 6px;
+}
+
+/* ---------- フッター ---------- */
+
+footer {
+    margin-top: 56px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+footer p {
+    margin: 0;
+}
+
+/* ---------- スマートフォン ---------- */
+
+@media (max-width: 640px) {
+    body {
+        padding: 24px 18px 40px;
+        font-size: 15.5px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    nav {
+        gap: 2px 14px;
+    }
+
+    nav a {
+        font-size: 0.86rem;
+    }
+
+    .intro {
+        display: block;
+    }
+
+    .profile-photo {
+        width: 180px;
+        margin-bottom: 20px;
+    }
+
+    .research-table th,
+    .research-table td {
+        padding: 4px 10px;
+    }
 }

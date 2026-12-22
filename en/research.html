@@ -5,119 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Research | Ryudo Suzuki</title>
-    <link rel="stylesheet" href="../css/style.css">
-    <style>
-        /* 研究紹介ページ */
-        .paper-info {
-            padding: 10px 16px;
-            background-color: #f8f8f8;
-            border-left: 4px solid #333333;
-            border-radius: 6px;
-            font-size: 0.95em;
-        }
-
-        .research-figure {
-            margin: 22px auto;
-            text-align: center;
-        }
-
-        .research-details > summary {
-            cursor: pointer;
-            list-style-position: outside;
-            margin-left: 1.2em;
-        }
-
-        .research-details > summary h2 {
-            display: inline;
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .research-details > summary .paper-info {
-            margin: 12px 0 0 -1.2em;
-            cursor: auto;
-        }
-
-        .research-details > summary:hover h2 {
-            color: #004488;
-        }
-
-        .research-hint {
-            white-space: nowrap;
-            margin-left: 12px;
-            font-size: 0.85em;
-            color: #777777;
-        }
-
-        .research-details[open] > summary {
-            margin-bottom: 14px;
-        }
-
-        .research-figure video {
-            display: block;
-            width: 100%;
-            max-width: 640px;
-            height: auto;
-            margin: 0 auto;
-        }
-
-        .research-figure img {
-            width: 100%;
-            max-width: 640px;
-            height: auto;
-        }
-
-        .research-figure figcaption {
-            margin-top: 6px;
-            font-size: 0.9em;
-            color: #555555;
-        }
-
-        .research-table {
-            margin: 18px auto;
-            border-collapse: collapse;
-            border-top: 2px solid #333333;
-            border-bottom: 2px solid #333333;
-        }
-
-        .research-table caption {
-            margin-bottom: 6px;
-            font-size: 0.9em;
-            color: #555555;
-        }
-
-        .research-table th,
-        .research-table td {
-            padding: 4px 18px;
-            text-align: center;
-        }
-
-        .research-table th {
-            border-bottom: 1px solid #333333;
-            font-weight: bold;
-        }
-
-        .research-references {
-            font-size: 0.9em;
-            color: #444444;
-        }
-
-        .research-references li {
-            margin-bottom: 2px;
-        }
-    </style>
+    <link rel="stylesheet" href="../css/style.css?v=20261222">
 </head>
 
 <body>
-    <header>
+    <header class="site-header">
         <div class="header-top">
-            <h1>Ryudo Suzuki - Homepage</h1>
+            <a class="site-title" href="index.html">Ryudo Suzuki</a>
             <a class="language-button" href="../jp/research.html" hreflang="ja" aria-label="日本語に切り替える">日本語</a>
         </div>
 
         <nav>
             <a href="index.html">About</a>
-            <a href="research.html">Research</a>
+            <a href="research.html" aria-current="page">Research</a>
             <a href="cv.html">CV</a>
             <a href="publications.html">Publications</a>
             <a href="presentations.html">Presentations</a>
@@ -134,14 +34,15 @@
             </p>
 
             <section class="section" id="yield">
-                <details class="research-details">
-                <summary><h2>1. Anomalous enhancement of yield strength due to static friction</h2><span class="research-hint">click to open</span>
+                <details class="fold">
+                <summary><h2>1. Anomalous enhancement of yield strength due to static friction</h2>
                 <p class="paper-info">
                     Ryudo Suzuki, Takashi Matsushima, Tetsuo Yamaguchi, Marie Tani, and Shin-ichi Sasa,
                     &ldquo;Anomalous Enhancement of Yield Strength due to Static Friction&rdquo;,
                     <a href="https://arxiv.org/abs/2511.06807" target="_blank" rel="noopener noreferrer">arXiv:2511.06807</a>
                 </p>
                 </summary>
+                <div class="fold-body">
 
                 <figure class="research-figure">
                     <video controls preload="none" playsinline poster="../assets/images/research/stacked-cylinders-poster.jpg" aria-label="Video of a stack of three cylinders pushed by hand from above. It collapses on a metal floor but not on a paper floor.">
@@ -246,18 +147,20 @@
                     <li>A. J. Liu and S. R. Nagel, Annu. Rev. Condens. Matter Phys. <b>1</b>, 347 (2010).</li>
                     <li>P. A. Cundall and O. D. L. Strack, G&eacute;otechnique <b>29</b>, 47 (1979).</li>
                 </ol>
+                </div>
                 </details>
             </section>
 
             <section class="section" id="relaxation">
-                <details class="research-details">
-                <summary><h2>2. Relaxation of sliding friction from a statistical model of aging contacts</h2><span class="research-hint">click to open</span>
+                <details class="fold fold-last">
+                <summary><h2>2. Relaxation of sliding friction from a statistical model of aging contacts</h2>
                 <p class="paper-info">
                     Ryudo Suzuki,
                     &ldquo;Relaxation of Sliding Friction from a Statistical Model of Aging Contacts&rdquo;,
                     <a href="https://arxiv.org/abs/2609.06998" target="_blank" rel="noopener noreferrer">arXiv:2609.06998</a>
                 </p>
                 </summary>
+                <div class="fold-body">
 
                 <h3>Background</h3>
                 <p>
@@ -354,6 +257,7 @@
                     <li>S. Gvirtzman <i>et al.</i>, Nature <b>637</b>, 369 (2025).</li>
                     <li>A. I. Bennett <i>et al.</i>, Tribol. Lett. <b>65</b>, 134 (2017).</li>
                 </ol>
+                </div>
                 </details>
             </section>
         </div>
