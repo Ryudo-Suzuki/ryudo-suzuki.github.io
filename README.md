@@ -8,6 +8,7 @@ HTML を直接編集でき、ビルド作業や追加のソフトウェアは必
 | ページ | 日本語版 | 英語版 |
 | --- | --- | --- |
 | About | `jp/index.html` | `en/index.html` |
+| Research | `jp/research.html` | `en/research.html` |
 | CV | `jp/cv.html` | `en/cv.html` |
 | Publications | `jp/publications.html` | `en/publications.html` |
 | Presentations | `jp/presentations.html` | `en/presentations.html` |
@@ -15,7 +16,7 @@ HTML を直接編集でき、ビルド作業や追加のソフトウェアは必
 デザインは `css/style.css`、言語の記憶に使う処理は `js/language.js`、
 プロフィール写真は `assets/images/profile.png` にあります。
 
-トップ階層の `index.html`、`cv.html`、`publications.html`、
+トップ階層の `index.html`、`research.html`、`cv.html`、`publications.html`、
 `presentations.html` は、以前の URL から新しいページへの案内用です。
 内容を追加する場合は、上の表にある `jp` または `en` 内のファイルを編集してください。
 
@@ -28,6 +29,17 @@ HTML を直接編集でき、ビルド作業や追加のソフトウェアは必
 
 既存の表示内容は移行前の各言語版をそのまま引き継いでいます。
 片方のファイルを編集しても、もう片方には自動では反映されません。
+
+## 研究紹介を編集する
+
+研究紹介は `jp/research.html`（日本語）と `en/research.html`（英語）にあります。
+研究ごとに `<section class="section">...</section>` でまとまっているので、
+研究を追加するときは、既存の section を丸ごとコピーして書き換えてください。
+
+図は `assets/images/research/` にあります。日本語版は `_ja.svg`、英語版は `_en.svg` です。
+数式は HTML の `<i>`、`<sub>`、`<sup>` で書いており、外部のライブラリは使っていません。
+日本語版の本文は、段落ごとに1行で書いています。文の途中で改行すると、
+ブラウザ上で余分な空白が入るためです。
 
 ## スライド・動画・画像の保存場所
 

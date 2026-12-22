@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research | Ryudo Suzuki</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Ryudo Suzuki - Homepage</h1>
+            <a class="language-button" href="../jp/research.html" hreflang="ja" aria-label="日本語に切り替える">日本語</a>
+        </div>
+
+        <nav>
+            <a href="index.html">About</a>
+            <a href="research.html">Research</a>
+            <a href="cv.html">CV</a>
+            <a href="publications.html">Publications</a>
+            <a href="presentations.html">Presentations</a>
+        </nav>
+    </header>
+
+    <main>
+        <div>
+            <h1>Research</h1>
+
+            <p>
+                I study phenomena involving friction through minimal models that can be solved analytically.
+                Two of my projects are introduced below.
+            </p>
+
+            <section class="section" id="yield">
+                <h2>1. Anomalous enhancement of yield strength due to static friction</h2>
+
+                <p class="paper-info">
+                    Ryudo Suzuki, Takashi Matsushima, Tetsuo Yamaguchi, Marie Tani, and Shin-ichi Sasa,
+                    &ldquo;Anomalous Enhancement of Yield Strength due to Static Friction&rdquo;,
+                    <a href="https://arxiv.org/abs/2511.06807" target="_blank" rel="noopener noreferrer">arXiv:2511.06807</a>
+                </p>
+
+                <h3>Background</h3>
+                <p>
+                    Structures that are held stable by static friction, such as sandpiles [1] and arches [2],
+                    are common in nature and in buildings.
+                    Their macroscopic stability has been discussed phenomenologically, for example through the angle of repose
+                    based on the Mohr&ndash;Coulomb failure criterion [3].
+                    At a more microscopic level, studies of the jamming transition, mainly in frictionless particle systems,
+                    have clarified the emergence of rigidity and the critical scaling near the jamming point [4, 5].
+                </p>
+                <p>
+                    Systems with friction, however, can be stabilized by a mechanism that frictionless systems do not have.
+                    According to the Amontons&ndash;Coulomb law, the upper limit of the static friction force
+                    increases in proportion to the normal force.
+                    A load that tends to break a structure can therefore, by increasing the normal force,
+                    raise the resistance to sliding at the same time.
+                    How this mechanism, which is specific to friction, determines the strength of a structure
+                    is not well understood.
+                    To isolate it, we constructed an analytically tractable minimal model, a stack of three cylinders,
+                    and studied how the load at which the structure collapses (the yield force <i>F</i><sub>y</sub>)
+                    is determined by friction, elasticity and geometry.
+                </p>
+
+                <h3>Results</h3>
+                <p>
+                    For rigid cylinders, we found a transition at a critical friction coefficient
+                    <i>&mu;</i><sub>c</sub> = 2 &minus; &radic;3, set by geometry alone, across which the yield force changes from finite to infinite.
+                    For <i>&mu;</i> &ge; <i>&mu;</i><sub>c</sub>, the resistance to sliding grows sufficiently with the load,
+                    so that in this model the stack never collapses by sliding, however hard it is pushed.
+                </p>
+                <p>
+                    Real particles, however, deform elastically under load, so such a structure can still collapse
+                    at a finite load (Fig. 1).
+                    We therefore examined the effect of elasticity on this transition using the discrete element method [6].
+                    The yield force remains finite but is anomalously enhanced near <i>&mu;</i><sub>c</sub>,
+                    and it scales with the dimensionless parameter <i>&epsilon;</i> = <i>mg</i>/(<i>k<sub>n</sub>r</i>),
+                    which measures the size of the elastic deformation, as follows.
+                </p>
+
+                <table class="research-table">
+                    <thead>
+                        <tr><th>Friction coefficient</th><th>Yield force <i>F</i><sub>y</sub>/<i>mg</i></th><th>Rigid limit</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><i>&mu;</i> &lt; <i>&mu;</i><sub>c</sub></td><td>&sim; <i>&epsilon;</i><sup>0</sup></td><td>finite</td></tr>
+                        <tr><td><i>&mu;</i> = <i>&mu;</i><sub>c</sub></td><td>&sim; <i>&epsilon;</i><sup>&minus;1/2</sup></td><td>diverges</td></tr>
+                        <tr><td><i>&mu;</i> &gt; <i>&mu;</i><sub>c</sub></td><td>&sim; <i>&epsilon;</i><sup>&minus;1</sup></td><td>diverges</td></tr>
+                    </tbody>
+                </table>
+
+                <figure class="research-figure">
+                    <img src="../assets/images/research/yield_mechanism_en.svg"
+                        alt="Below the critical friction coefficient, three stacked cylinders slide apart while the triangle joining their centres stays equilateral. Above it, a rigid stack never collapses, and an elastic stack collapses only once the triangle is no longer equilateral.">
+                    <figcaption>Fig. 1: How the stack collapses depending on the friction coefficient (schematic)</figcaption>
+                </figure>
+
+                <p>
+                    To understand this scaling, we carried out a perturbation analysis around the rigid limit.
+                    A regular perturbation expansion breaks down near the critical point, but a singular perturbation method
+                    yields an analytical expression for the yield force that describes both sides of the transition
+                    in a unified way and agrees quantitatively with the numerical results.
+                    These results show that the yielding mechanism changes qualitatively at <i>&mu;</i><sub>c</sub>:
+                    from a regime in which the stack collapses without any change in its geometrical configuration
+                    (<i>&mu;</i> &lt; <i>&mu;</i><sub>c</sub>) to one in which it collapses only once elastic deformation has changed the configuration
+                    (<i>&mu;</i> &gt; <i>&mu;</i><sub>c</sub>).
+                </p>
+
+                <h3>Significance</h3>
+                <p>
+                    This work proposes a stack of three cylinders as a minimal model of stabilization by static friction
+                    and uses it to clarify a stabilization mechanism that is specific to static friction.
+                    It makes it possible to understand, in an analytically tractable form, how the friction-specific effect
+                    that a load also raises the resistance to sliding determines the strength of a structure.
+                    It also shows theoretically that critical scaling arises from the combination of elasticity, friction
+                    and geometry, and gives predictions that can be tested experimentally.
+                </p>
+
+                <h3>Outlook</h3>
+                <p>
+                    We plan to test these predictions, including the scaling, in experiments with soft elastic cylinders.
+                    Preliminary experiments already show behaviour that is qualitatively consistent with the theory.
+                    Starting from the local stabilization mechanism identified here, we also aim to extend the understanding
+                    to macroscopic yielding and mechanical stability in many-particle systems.
+                    Such work is expected to contribute to a microscopic understanding of the emergence of rigidity
+                    and of yielding in frictional granular systems, and to provide a basis for designing structures
+                    supported by friction.
+                </p>
+
+                <h3>References</h3>
+                <ol class="research-references">
+                    <li>Y. C. Zhou <i>et al.</i>, Powder Technol. <b>125</b>, 45 (2002).</li>
+                    <li>J. Heyman, Int. J. Solids Struct. <b>2</b>, 249 (1966).</li>
+                    <li>B. Andreotti <i>et al.</i>, <i>Granular Media</i> (Cambridge, 2013).</li>
+                    <li>M. van Hecke, J. Phys.: Condens. Matter <b>22</b>, 033101 (2010).</li>
+                    <li>A. J. Liu and S. R. Nagel, Annu. Rev. Condens. Matter Phys. <b>1</b>, 347 (2010).</li>
+                    <li>P. A. Cundall and O. D. L. Strack, G&eacute;otechnique <b>29</b>, 47 (1979).</li>
+                </ol>
+            </section>
+
+            <section class="section" id="relaxation">
+                <h2>2. Relaxation of sliding friction from a statistical model of aging contacts</h2>
+
+                <p class="paper-info">
+                    Ryudo Suzuki,
+                    &ldquo;Relaxation of Sliding Friction from a Statistical Model of Aging Contacts&rdquo;,
+                    <a href="https://arxiv.org/abs/2609.06998" target="_blank" rel="noopener noreferrer">arXiv:2609.06998</a>
+                </p>
+
+                <h3>Background</h3>
+                <p>
+                    When the sliding velocity is changed suddenly, the friction force is known to relax to a new steady value
+                    over a characteristic slip distance <i>D</i><sub>c</sub>.
+                    Rate-and-state friction laws [1, 2], which describe this relaxation phenomenologically,
+                    underlie the prediction of the onset of sliding instabilities [3] and the modelling of earthquake processes [4].
+                    However, the form of the relaxation (exponential in the so-called slip law [2]) and the characteristic
+                    relaxation distance <i>D</i><sub>c</sub> are given phenomenologically, and how they are determined
+                    by the microscopic properties of the frictional interface is not well understood.
+                </p>
+                <p>
+                    Microscopically, the widely accepted adhesion theory regards the friction force as the sum of resistive forces
+                    due to adhesion at contact junctions of many different sizes [5].
+                    The adhesive force at each junction is also known to grow logarithmically with the contact time (aging) [6].
+                    In this picture, the relaxation of the friction force after a velocity change can be understood
+                    as the process in which old contacts formed before the change are replaced by new ones.
+                </p>
+                <p>
+                    Real frictional interfaces, on the other hand, have a fractal geometry, and contact sizes are known
+                    to follow a power-law distribution.
+                    Reflecting this scale-free property, the friction force may relax as a power law
+                    instead of the exponential form assumed phenomenologically.
+                    We therefore studied how the contact-size distribution determines the form of the frictional relaxation.
+                </p>
+
+                <h3>Results</h3>
+                <p>
+                    To clarify this relation analytically, we constructed a minimal model (Fig. 2, left) that combines
+                    logarithmic aging of the contact force with a power-law distribution of contact lengths,
+                    <i>&rho;</i><sub>c</sub>(<i>L</i>) &prop; <i>L</i><sup>&minus;<i>&alpha;</i></sup>, with micro and macro cutoffs,
+                    and derived the relaxation function after a sudden velocity change analytically.
+                    We found that, in an intermediate-time regime, the relaxation differs from the exponential decay
+                    assumed phenomenologically and takes one of the three forms in the table below,
+                    depending on the exponent <i>&alpha;</i> (Fig. 2, right).
+                </p>
+
+                <figure class="research-figure">
+                    <img src="../assets/images/research/relaxation_en.svg"
+                        alt="Left: the model, an asperity sliding along a rail of contact regions, and the contact-length distribution, a power law of slope minus alpha between a micro and a macro cutoff. Right: relaxation of the friction force after a velocity step; for alpha below 2 it stays on a plateau and is slow, for alpha above 2 it decays quickly as a power law.">
+                    <figcaption>Fig. 2: The model and the contact-length distribution (left); relaxation of the friction force after a velocity step (right)</figcaption>
+                </figure>
+
+                <table class="research-table">
+                    <caption>Classification of the relaxation</caption>
+                    <thead>
+                        <tr><th>Exponent</th><th>Form of relaxation</th><th>Dominant cutoff</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td><i>&alpha;</i> &lt; 2</td><td>plateau</td><td>macro</td></tr>
+                        <tr><td><i>&alpha;</i> = 2</td><td>logarithmic decay</td><td>&mdash;</td></tr>
+                        <tr><td><i>&alpha;</i> &gt; 2</td><td>power-law decay</td><td>micro</td></tr>
+                    </tbody>
+                </table>
+
+                <p>
+                    That is, the smaller <i>&alpha;</i> is, the larger the contribution of long-lived contacts near the macro cutoff,
+                    and the slower the friction force relaxes.
+                    In this way, the difference in the macroscopic relaxation response is explained
+                    by the statistical properties of microscopic contacts.
+                </p>
+
+                <h3>Significance</h3>
+                <p>
+                    This work constructs a minimal model from which the form of the frictional relaxation,
+                    so far given phenomenologically, can be derived analytically from microscopic contact statistics.
+                    This makes it possible, for the first time, to relate the geometrical statistics of a frictional interface
+                    to the form of the macroscopic relaxation of the friction force.
+                    Because this relation is expressed in terms of experimentally measurable quantities,
+                    it can also serve as a framework for directly testing the microscopic origin of phenomenological friction laws.
+                </p>
+
+                <h3>Outlook</h3>
+                <p>
+                    Since the form of relaxation predicted by the theory differs from the exponential decay
+                    assumed in the phenomenology, experimental verification is the first priority.
+                    Specifically, one can measure <i>&alpha;</i> in experiments that visualize the contacts [7, 8, 9]
+                    and compare the form of relaxation expected from it with the results of velocity-step experiments.
+                    It is also important for applications to clarify how such differences in the form of relaxation
+                    affect the conditions for the onset of sliding instabilities.
+                    By understanding macroscopic frictional phenomena from the microscopic properties of the interface in this way,
+                    this line of work is expected to bring new insights to tribology and to the theory of slip instabilities on faults.
+                </p>
+
+                <h3>References</h3>
+                <ol class="research-references">
+                    <li>J. H. Dieterich, J. Geophys. Res. <b>84</b>, 2161 (1979).</li>
+                    <li>A. Ruina, J. Geophys. Res. <b>88</b>, 10359 (1983).</li>
+                    <li>J. R. Rice and A. Ruina, J. Appl. Mech. <b>50</b>, 343 (1983).</li>
+                    <li>C. H. Scholz, Nature <b>391</b>, 37 (1998).</li>
+                    <li>F. P. Bowden and D. Tabor, <i>The Friction and Lubrication of Solids</i> (Oxford, 2001).</li>
+                    <li>Q. Li <i>et al.</i>, Nature <b>480</b>, 233 (2011).</li>
+                    <li>R. Sahli <i>et al.</i>, PNAS <b>115</b>, 471 (2018).</li>
+                    <li>S. Gvirtzman <i>et al.</i>, Nature <b>637</b>, 369 (2025).</li>
+                    <li>A. I. Bennett <i>et al.</i>, Tribol. Lett. <b>65</b>, 134 (2017).</li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Ryudo Suzuki</p>
+    </footer>
+
+    <script src="../js/language.js"></script>
+</body>
+
+</html>

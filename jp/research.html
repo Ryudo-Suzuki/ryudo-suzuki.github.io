@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research | Ryudo Suzuki</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="header-top">
+            <h1>Ryudo Suzuki - Homepage</h1>
+            <a class="language-button" href="../en/research.html" hreflang="en"
+                aria-label="Switch to English">English</a>
+        </div>
+
+        <nav>
+            <a href="index.html">About</a>
+            <a href="research.html">Research</a>
+            <a href="cv.html">CV</a>
+            <a href="publications.html">Publications</a>
+            <a href="presentations.html">Presentations</a>
+        </nav>
+    </header>
+
+    <main>
+        <div>
+            <h1>Research / 研究</h1>
+
+            <p>
+                摩擦が関わる現象を、解析的に解ける最小模型を通じて理解する研究をしています。これまでの2つの研究を紹介します。
+            </p>
+
+            <section class="section" id="yield">
+                <h2>研究1：静止摩擦による降伏力の異常増大</h2>
+
+                <p class="paper-info">
+                    Ryudo Suzuki, Takashi Matsushima, Tetsuo Yamaguchi, Marie Tani, and Shin-ichi Sasa, &ldquo;Anomalous
+                    Enhancement of Yield Strength due to Static Friction&rdquo;, <a
+                        href="https://arxiv.org/abs/2511.06807" target="_blank"
+                        rel="noopener noreferrer">arXiv:2511.06807</a>
+                </p>
+
+                <h3>背景</h3>
+                <p>
+                    砂山 [1] やアーチ [2]
+                    のように、静止摩擦によって安定性を保つ構造は、自然界や建造物に広く存在する。こうした系の巨視的な安定性については、モール・クーロンの破壊基準に基づく安息角の現象論的な議論 [3]
+                    が行われてきた。また、より微視的には、主に摩擦のない粒子系のジャミング転移の研究において、剛性の出現やジャミング点近傍の臨界的なスケーリングなどが明らかにされてきた [4, 5]。
+                </p>
+                <p>
+                    一方、摩擦のある系では、摩擦のない系とは異なる安定化機構が存在しうる。アモントン・クーロンの摩擦則によると、静止摩擦力の上限は垂直抗力に比例して増大する。そのため、構造を崩そうとする荷重が、垂直抗力の増大を通じて、同時に滑りへの抵抗を高めることがある。しかし、この摩擦に固有の機構が構造の強度をどう決めるのかは、十分に理解されていない。そこで本研究では、この機構を抽出するため、3円柱を積み上げた解析可能な最小模型を構築し、構造が崩れる限界の荷重（降伏力
+                    <i>F</i><sub>y</sub>）が摩擦・弾性・幾何によってどう決まるのかを調べた。
+                </p>
+
+                <h3>成果</h3>
+                <p>
+                    まず剛体の場合、幾何だけで決まる臨界摩擦係数 <i>&mu;</i><sub>c</sub> = 2 &minus; &radic;3
+                    を境に、降伏力が有限から無限大へと変化する転移を見いだした。<i>&mu;</i> &ge; <i>&mu;</i><sub>c</sub>
+                    では、荷重とともに滑りへの抵抗も十分に増すため、この模型ではどれだけ強く押しても滑りによる崩壊が起こらない。
+                </p>
+                <p>
+                    しかし、実際の粒子は荷重によって弾性変形するため、このような構造も有限の荷重で崩壊しうる（図1）。そこで、弾性がこの転移に与える影響を離散要素法 [6]
+                    を用いて調べた。その結果、降伏力は有限にとどまるものの、<i>&mu;</i><sub>c</sub> 近傍で異常増大を示し、弾性変形の大きさを表す無次元量 <i>&epsilon;</i> =
+                    <i>mg</i>/(<i>k<sub>n</sub>r</i>) に対して次のようにスケールする。
+                </p>
+
+                <table class="research-table">
+                    <thead>
+                        <tr>
+                            <th>摩擦係数</th>
+                            <th>降伏力 <i>F</i><sub>y</sub>/<i>mg</i></th>
+                            <th>剛体極限</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i>&mu;</i> &lt; <i>&mu;</i><sub>c</sub></td>
+                            <td>&sim; <i>&epsilon;</i><sup>0</sup></td>
+                            <td>有限</td>
+                        </tr>
+                        <tr>
+                            <td><i>&mu;</i> = <i>&mu;</i><sub>c</sub></td>
+                            <td>&sim; <i>&epsilon;</i><sup>&minus;1/2</sup></td>
+                            <td>発散</td>
+                        </tr>
+                        <tr>
+                            <td><i>&mu;</i> &gt; <i>&mu;</i><sub>c</sub></td>
+                            <td>&sim; <i>&epsilon;</i><sup>&minus;1</sup></td>
+                            <td>発散</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <figure class="research-figure">
+                    <img src="../assets/images/research/yield_mechanism_ja.svg"
+                        alt="摩擦係数が臨界値より小さいと、3つの円柱は中心を結ぶ三角形が正三角形のまま滑って崩れる。臨界値より大きいと、剛体ではどれだけ押しても崩れず、弾性体では正三角形からずれると初めて崩れる。">
+                    <figcaption>図1：摩擦係数による崩れ方の違い（模式図）</figcaption>
+                </figure>
+
+                <p>
+                    このスケーリングを理解するため、剛体極限まわりの摂動解析を行った。通常の摂動は臨界点近傍で破綻するが、特異摂動法を用いることで、転移の前後を統一的に記述する降伏力の解析表式を導き、数値計算と定量的に一致することを示した。以上の結果は、<i>&mu;</i><sub>c</sub>
+                    を境に、幾何配置が変わらなくても崩れる領域（<i>&mu;</i> &lt; <i>&mu;</i><sub>c</sub>）から、弾性変形で配置が変わることで初めて崩れる領域（<i>&mu;</i>
+                    &gt; <i>&mu;</i><sub>c</sub>）へと、降伏の機構が質的に切り替わることを示している。
+                </p>
+
+                <h3>意義</h3>
+                <p>
+                    本研究の意義は、静止摩擦による安定化を捉える最小模型として3円柱の積み上げを提案し、それをもとに、静止摩擦に固有の構造の安定化機構を明らかにした点にある。これにより、荷重が滑りへの抵抗も高めるという摩擦に固有の効果が構造の強度をどのように決めるのかを、解析可能な形で理解できるようになった。さらに、弾性・摩擦・幾何の組み合わせから臨界スケーリングが生じることを理論的に示し、実験で検証可能な予測を与えた。
+                </p>
+
+                <h3>展望</h3>
+                <p>
+                    今後は、柔らかい弾性体の円柱を用いた実験により、このスケーリング等の予測を検証する。予備実験では、理論予測と定性的に整合する振る舞いをすでに確認している。さらに、本研究で明らかにした局所的な安定化機構を出発点として、多粒子系における巨視的な降伏現象や力学的安定性の理解へと発展させたい。こうした研究は、摩擦のある粉体系における剛性の出現や降伏機構の微視的な理解に寄与するとともに、摩擦によって支えられた構造を設計するための基礎となることが期待される。
+                </p>
+
+                <h3>参考文献</h3>
+                <ol class="research-references">
+                    <li>Y. C. Zhou <i>et al.</i>, Powder Technol. <b>125</b>, 45 (2002).</li>
+                    <li>J. Heyman, Int. J. Solids Struct. <b>2</b>, 249 (1966).</li>
+                    <li>B. Andreotti <i>et al.</i>, <i>Granular Media</i> (Cambridge, 2013).</li>
+                    <li>M. van Hecke, J. Phys.: Condens. Matter <b>22</b>, 033101 (2010).</li>
+                    <li>A. J. Liu and S. R. Nagel, Annu. Rev. Condens. Matter Phys. <b>1</b>, 347 (2010).</li>
+                    <li>P. A. Cundall and O. D. L. Strack, G&eacute;otechnique <b>29</b>, 47 (1979).</li>
+                </ol>
+            </section>
+
+            <section class="section" id="relaxation">
+                <h2>研究2：エイジング接触の統計模型による摩擦緩和</h2>
+
+                <p class="paper-info">
+                    Ryudo Suzuki, &ldquo;Relaxation of Sliding Friction from a Statistical Model of Aging
+                    Contacts&rdquo;, <a href="https://arxiv.org/abs/2609.06998" target="_blank"
+                        rel="noopener noreferrer">arXiv:2609.06998</a>
+                </p>
+
+                <h3>背景</h3>
+                <p>
+                    滑り速度を急に変えると、摩擦力は特徴的な滑り距離 <i>D</i><sub>c</sub> を経て、新しい定常値へ緩和することが知られている。この緩和応答を現象論的に記述する速度・状態依存摩擦則
+                    [1, 2] は、滑り不安定性の発生条件の予測 [3] や地震発生過程のモデル化 [4] の基礎となっている。しかし、緩和の形（いわゆる slip law [2] では指数関数）や特徴的な緩和距離
+                    <i>D</i><sub>c</sub> は現象論的に与えられており、摩擦界面の微視的な性質によってどのように決まるのかは、十分に理解されていない。
+                </p>
+                <p>
+                    微視的には、摩擦力を大小さまざまな接触部位における凝着に由来する抵抗力の総和として捉える凝着説が広く受け入れられている
+                    [5]。また、各部位の凝着力は接触時間とともに対数的に増大することが知られている（エイジング）[6]。この描像に基づくと、速度変化後の摩擦力の緩和は、速度変化前に形成された古い接触が、新しい接触へと入れ替わる過程として理解できる。
+                </p>
+                <p>
+                    一方、実際の摩擦界面はフラクタルな幾何構造を持ち、接触サイズはべき分布に従うことが知られている。このスケールフリーな性質を反映して、摩擦力は、現象論的に仮定されている指数緩和ではなく、むしろべき的に緩和するのではないかと考えられる。そこで本研究では、接触サイズの分布が摩擦力の緩和の形をどのように決めるのかを調べた。
+                </p>
+
+                <h3>成果</h3>
+                <p>
+                    この関係を解析的に明らかにするため、接触力の対数エイジングと、ミクロ・マクロカットオフをもつ接触長のべき分布<i>&rho;</i><sub>c</sub>(<i>L</i>) &prop;
+                    <i>L</i><sup>&minus;<i>&alpha;</i></sup>を取り入れた最小模型（図2左）を構築し、速度を急変させた後の緩和関数を解析的に導出した。その結果、特に緩和の形について、中間時間領域の緩和は、現象論的に仮定されてきた指数緩和とは異なり、べき指数
+                    <i>&alpha;</i> に応じて次の表の3つの形に分かれることがわかった（図2右）。
+                </p>
+
+                <figure class="research-figure">
+                    <img src="../assets/images/research/relaxation_ja.svg"
+                        alt="左：突起が接触領域の並ぶレール上を滑る模型と、ミクロカットオフとマクロカットオフの間で傾きマイナスアルファのべき分布に従う接触長分布。右：速度を変えた後の摩擦力の緩和。アルファが2より小さいとプラトーが続いて遅く、2より大きいとべき的に速く緩和する。">
+                    <figcaption>図2：模型と接触長分布（左）、速度変化後の摩擦力の緩和（右）</figcaption>
+                </figure>
+
+                <table class="research-table">
+                    <caption>緩和の形の分類</caption>
+                    <thead>
+                        <tr>
+                            <th>べき指数</th>
+                            <th>緩和の形</th>
+                            <th>支配的なカットオフ</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><i>&alpha;</i> &lt; 2</td>
+                            <td>プラトー</td>
+                            <td>マクロ</td>
+                        </tr>
+                        <tr>
+                            <td><i>&alpha;</i> = 2</td>
+                            <td>対数緩和</td>
+                            <td>&mdash;</td>
+                        </tr>
+                        <tr>
+                            <td><i>&alpha;</i> &gt; 2</td>
+                            <td>べき緩和</td>
+                            <td>ミクロ</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <p>
+                    すなわち、<i>&alpha;</i>
+                    が小さいほど、マクロカットオフ近傍の寿命の長い接触の寄与が大きくなり、摩擦力の緩和が遅くなる。このように、微視的な接触の統計的性質から、巨視的な緩和応答の違いを説明することができた。
+                </p>
+
+                <h3>意義</h3>
+                <p>
+                    本研究の意義は、これまで現象論的に与えられてきた摩擦力の緩和の形を、微視的な接触統計から解析的に導くことのできる最小模型を構築した点にある。これにより、摩擦界面の幾何学的な統計則と巨視的な摩擦力の緩和の形とを初めて関係づけられるようになった。さらに、この関係は実験で測定可能な量によって表されるため、現象論的摩擦則の微視的起源を直接検証するための枠組みとなりうる。
+                </p>
+
+                <h3>展望</h3>
+                <p>
+                    本理論が予測する緩和の形は、現象論で仮定されてきた指数緩和とは異なるため、まずは実験による検証が重要である。具体的には、接触の可視化実験 [7, 8, 9] で <i>&alpha;</i>
+                    を測定し、そこから予想される緩和の形を速度ステップ実験での結果と比較すれば良い。さらに、こうした緩和の形の違いが滑り不安定性の発生条件にどのような影響を与えるのかを明らかにすることは応用上重要である。これらを通じて、巨視的な摩擦現象を界面の微視的な性質から理解することで、トライボロジーや断層の滑り不安定性の理論に新たな知見をもたらすことが期待される。
+                </p>
+
+                <h3>参考文献</h3>
+                <ol class="research-references">
+                    <li>J. H. Dieterich, J. Geophys. Res. <b>84</b>, 2161 (1979).</li>
+                    <li>A. Ruina, J. Geophys. Res. <b>88</b>, 10359 (1983).</li>
+                    <li>J. R. Rice and A. Ruina, J. Appl. Mech. <b>50</b>, 343 (1983).</li>
+                    <li>C. H. Scholz, Nature <b>391</b>, 37 (1998).</li>
+                    <li>F. P. Bowden and D. Tabor, <i>The Friction and Lubrication of Solids</i> (Oxford, 2001).</li>
+                    <li>Q. Li <i>et al.</i>, Nature <b>480</b>, 233 (2011).</li>
+                    <li>R. Sahli <i>et al.</i>, PNAS <b>115</b>, 471 (2018).</li>
+                    <li>S. Gvirtzman <i>et al.</i>, Nature <b>637</b>, 369 (2025).</li>
+                    <li>A. I. Bennett <i>et al.</i>, Tribol. Lett. <b>65</b>, 134 (2017).</li>
+                </ol>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; Ryudo Suzuki</p>
+    </footer>
+
+    <script src="../js/language.js"></script>
+</body>
+
+</html>

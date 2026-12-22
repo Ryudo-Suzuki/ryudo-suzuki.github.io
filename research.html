@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ryudo Suzuki</title>
+    <script>
+        // 以前の URL から、最後に選んだ言語の同じページへ移動します。
+        let folder = "jp";
+        try {
+            if (localStorage.getItem("site-language") === "en") folder = "en";
+        } catch (error) { /* 保存にアクセスできない場合は日本語を表示します。 */ }
+        location.replace(folder + "/research.html" + location.search + location.hash);
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=jp/research.html"></noscript>
+</head>
+<body>
+    <p><a href="jp/research.html">日本語</a> / <a href="en/research.html">English</a></p>
+</body>
+</html>
