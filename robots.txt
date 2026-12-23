@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ryudo-suzuki.github.io/sitemap.xml
