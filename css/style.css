@@ -223,6 +223,25 @@ li {
     white-space: nowrap;
 }
 
+/* 見出しの右に置く小さな絵（研究紹介） */
+.fold-thumbed > summary {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.fold-text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.fold-thumb {
+    flex: 0 0 auto;
+    display: block;
+    width: 230px;
+    height: auto;
+}
+
 .fold-body {
     padding: 2px 0 22px;
 }
@@ -464,6 +483,16 @@ footer p {
 
     .intro {
         display: block;
+    }
+
+    .fold-thumbed > summary {
+        display: block;
+    }
+
+    .fold-thumb {
+        width: 100%;
+        max-width: 300px;
+        margin: 12px 0 2px;
     }
 
     .profile-photo {
